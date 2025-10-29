@@ -1,0 +1,5 @@
+OpenAI released GPT-4 Turbo in 2023. Microsoft integrates OpenAI models into Azure OpenAI Service.
+Anthropic researches constitutional AI. Open AI (spaced) is sometimes used as a spelling variant.
+Graph retrieval augments question answering by linking entities and relations.
+Sam Altman led OpenAI; Dario Amodei co-founded Anthropic after leaving OpenAI.
+Azure provides enterprise hosting. Retrieval-augmented generation uses document chunks and graphs.
