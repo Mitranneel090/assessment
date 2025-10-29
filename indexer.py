@@ -1,6 +1,6 @@
 import re, numpy as np, networkx as nx
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_distances  
+from sklearn.metrics.pairwise import cosine_similarity  
 
 CAP = re.compile(r"\b([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)\b")
 
@@ -51,7 +51,7 @@ def build_index(path):
 
     def tfidf_scores(query):
         q = D["vectorizer"].transform([query])
-        dists = cosine_distances(q, D["X"]).ravel()
-        return 1.0 - dists  
+        sims = cosine_similarity(q, D["X"]).ravel()
+        return sims  
 
     return {"G": G, "D": D, "E": E, "tfidf": tfidf_scores}
