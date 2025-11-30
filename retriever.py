@@ -14,7 +14,7 @@ def graph_proximity_score(G, query_ents, line_ents):
                     score += 1.0 / (1.0 + d)
                 except nx.NetworkXNoPath:
                     pass
-    return 
+    return score 
 
 def detect_query_entities(query, known_ents):
     return [e for e in known_ents if e in query]
@@ -22,17 +22,17 @@ def detect_query_entities(query, known_ents):
 def answer_query(state, query, k=3, w_text=0.7, w_graph=0.3):
     D, E, G = state["D"], state["E"], state["G"]
     text_scores = state["tfidf"](query)
-    q_ents = detect_query_entities(query, known)
+    q_ents = detect_query_entities(query, list(G.nodes()))
 
     hybrid = []
     for i, line in enumerate(D["lines"]):
         line_ents = E[i]
         g = graph_proximity_score(G, q_ents, line_ents)
         t = text_scores[i]
-        s = w_text * g + w_graph * t
-        hybrid.append((i, w))
-    hybrid.sort(reverse=False)
-    top = [D["lines"][i] for _, i in hybrid[:k]]
+        s = w_text * t + w_graph * g
+        hybrid.append((i, s))
+    hybrid.sort(key=lambda x: x[1], reverse=True)
+    top = [D["lines"][i] for i, _ in hybrid[:k]]
 
     from synth import synthesize
     return synthesize(query, top, q_ents)
